@@ -45,7 +45,7 @@ const projects = [
     stack: ["React", "Python", "FastAPI", "SQL Server"],
     more: "Del catálogo al punto de venta",
     detail: "Los clientes pueden explorar el catálogo y preparar un pedido. El personal gestiona compras, pedidos y ventas desde el panel administrativo.",
-    repo: GUSSA_REPO_URL, image: "/projects/gussa-dashboard.png"
+    repo: GUSSA_REPO_URL
   },
   {
     name: "Cerámicas Wari API", area: "API REST",
@@ -64,68 +64,89 @@ const projects = [
   }
 ];
 
+const gallery = [
+  [0,"andino","Portal de viajes y búsqueda de pasajes","Captura del portal"],
+  [2,"futgo","Inicio y catálogo de canchas en Huamanga","Captura de prueba"],
+  [5,"hrstyle","Inicio de la tienda de moda urbana","Captura de prueba"],
+  [3,"gussa","Panel de ventas de la heladería","Vista del panel"],
+  [1,"htdo","Diseño original de las doce vistas de HTDO","Prototipo de interfaz"],
+  [4,"wari","Rutas del controlador de productos","Documentación de la API"]
+].map(([id,slug,alt,label])=>({...projects[id],slug,alt,label,src:'/galeria/'+slug+'.webp'}));
+
 function App() {
   return (
     <div id="inicio">
-      <header className="wrap">
-        <a className="brand" href="#inicio" aria-label="Florian Machaca, inicio">FM<span>.</span></a>
-        <nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#habilidades">Habilidades</a></nav>
-        <a className="contact" href="#contacto">Contacto ↗</a>
-      </header>
-      <main>
+      <div className="cover">
+        <header className="wrap">
+          <a className="logo" href="#inicio" aria-label="Florian Machaca, inicio">FM<span>.</span></a>
+          <nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href={GITHUB_URL}>GitHub ↗</a></nav>
+          <a className="contact" href="#contacto">Contacto ↗</a>
+        </header>
         <section className="hero wrap">
           <div className="intro">
-            <p className="eyebrow status">Disponible para prácticas</p>
-            <h1>Florian<br/>Machaca<span>.</span></h1>
-            <p className="role">Desarrollo web y backend</p>
-            <p className="bio">Estudio Ingeniería de Sistemas en la UNSCH, en Ayacucho. Desarrollo aplicaciones de reservas, ventas y mensajería con Java, Spring Boot y React.</p>
-            <div className="buttons"><a className="primary" href="#proyectos">Ver proyectos ↓</a><a className="outline" href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a></div>
+            <p className="status">Disponible para prácticas preprofesionales</p>
+            <h1>Florian<br/><em>Machaca</em></h1>
+            <h2>Desarrollo web y backend</h2>
+            <p className="bio">Estudio Ingeniería de Sistemas en la UNSCH, en Ayacucho. Desarrollo aplicaciones con Java, Spring Boot y React para gestionar reservas, ventas y comunicaciones.</p>
+            <div className="actions"><a className="cta" href="#proyectos">Ver proyectos ↓</a><a className="cv" href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a></div>
           </div>
-          <div className="stage" aria-hidden="true"><div className="art"><img src="/orbita.webp" width="1120" height="1120" alt=""/></div></div>
+          <div className="stage" aria-label="Proyectos destacados">
+            <div className="art">
+              <div className="window"><div className="bar"><i></i><i></i><i></i></div>
+                <div className="screen">{gallery.slice(0,4).map(p=><img key={p.slug} className="slide" src={p.src} alt={p.alt}/>)}</div>
+              </div>
+            </div>
+            <div className="controls">
+              <a className="current" aria-live="polite" href="#andino">EXPREssANDINO ↘</a>
+              <button type="button" aria-label="Proyecto anterior" data-move="-1">←</button>
+              <button type="button" aria-label="Proyecto siguiente" data-move="1">→</button>
+            </div>
+          </div>
         </section>
+      </div>
+      <main>
         <section className="wrap projects" id="proyectos">
-          <div className="split"><h2>Proyectos<span>.</span></h2><a href={GITHUB_URL}>GitHub ↗</a></div>
+          <div className="heading"><h2>Proyectos <em>seleccionados</em></h2><a href={GITHUB_URL}>Ver GitHub ↗</a></div>
           <div className="gallery">
-            {projects.map((project,i) => (
-              <article key={project.name}>
-                <div className={'poster p'+i} aria-hidden="true">
-                  <div className="design"><i></i><i></i><i></i></div>
-                  <strong>{['EXPREssANDINO','HTDO','FUTGO','GUSSA','Wari','HRSTYLE'][i]}</strong>
-                </div>
-                <div className="meta"><p className="eyebrow">{project.area}</p><h3>{project.name}</h3>
-                  <p>{project.summary}</p>
-                  <ul>{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
-                  <details><summary>{project.more}</summary><p>{project.detail}</p></details>
-                  {project.repo && <a className="code" href={project.repo}>Ver código ↗</a>}
-                  {project.image && <a className="code" href={project.image} target="_blank" rel="noopener noreferrer">Ver captura ↗</a>}
-                </div>
+            {gallery.map(p=>(
+              <article id={p.slug} key={p.slug}>
+                {p.slug==='wari' ?
+                  <a className="panel api" href={CERAMICAS_REPO_URL+'/blob/main/src/main/java/com/florian/ceramicaswari/controller/ProductoController.java'}>
+                    <div><strong>ProductoController.java ↗</strong>
+                    <code><b>GET</b> /api/productos</code>
+                    <code><b>GET</b> /api/productos/buscar?nombre=</code>
+                    <code><b>POST</b> /api/productos</code>
+                    <code><b>PUT</b> /api/productos/&#123;id&#125;</code>
+                    <code><b>DELETE</b> /api/productos/&#123;id&#125;</code></div>
+                  </a> :
+                  <button type="button" className="panel preview" aria-label={'Ampliar '+p.alt}>
+                    <span className="shot"><img loading="lazy" src={p.src} alt={p.alt}/></span><span className="expand">↗</span>
+                  </button>}
+                <div className="legend">{p.label}</div>
+                <h3>{p.name}</h3>
+                <p>{p.summary}</p>
+                <ul>{p.stack.map(t=><li key={t}>{t}</li>)}</ul>
+                <details><summary>{p.more}</summary><p>{p.detail}</p></details>
+                {p.repo && <a className="source" href={p.repo}>Ver código en GitHub ↗</a>}
               </article>
             ))}
           </div>
         </section>
-        <section className="wrap info" id="sobre-mi">
-          <h2>Sobre mí<span>.</span></h2>
-          <div><h3>Florian Machaca Chacceri</h3>
-            <p>Estudio en la Universidad Nacional de San Cristóbal de Huamanga. Entre 2023 y 2025 vendí productos de telefonía de Claro y Bitel. Aprendí a escuchar a cada cliente y a explicar las opciones con palabras sencillas.</p>
-            <p>Hoy me interesa cómo responde una aplicación cuando dos pasajeros intentan reservar el mismo asiento o cuando un jugador necesita cambiar de horario. Esas situaciones guían las pruebas de mis proyectos.</p>
-          </div>
-        </section>
-        <section className="wrap info" id="habilidades">
-          <h2>Habilidades<span>.</span></h2>
-          <dl>
-            <dt>Backend</dt><dd>Java, Spring Boot, Python, FastAPI, NestJS, Express y Socket.IO</dd>
-            <dt>Frontend</dt><dd>React, TypeScript, JavaScript, HTML, CSS y Vite</dd>
-            <dt>Datos</dt><dd>PostgreSQL, SQL Server, MySQL, JPA y Flyway</dd>
-            <dt>Herramientas</dt><dd>Git, GitHub, Docker, Playwright y Spec Kit</dd>
-          </dl>
+        <section className="skills" id="habilidades">
+          <div className="wrap split"><h2>Habilidades<br/><em>técnicas</em></h2>
+          <dl><dt>Backend</dt><dd>Java, Spring Boot, Python, FastAPI, NestJS, Express y Socket.IO</dd>
+          <dt>Frontend</dt><dd>React, TypeScript, JavaScript, HTML, CSS y Vite</dd>
+          <dt>Datos</dt><dd>PostgreSQL, SQL Server, MySQL, JPA y Flyway</dd>
+          <dt>Herramientas</dt><dd>Git, GitHub, Docker, Playwright y Spec Kit</dd></dl></div>
         </section>
       </main>
       <footer id="contacto"><div className="wrap">
-        <p className="eyebrow">Contacto</p>
-        <h2>¿Hablamos?</h2>
+        <h2>Contacto <em>profesional</em></h2>
+        <p>Busco prácticas en desarrollo web o backend.</p>
         <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL} ↗</a>
-        <div className="links"><a href={GITHUB_URL}>GitHub ↗</a><a href={LINKEDIN_URL}>LinkedIn ↗</a><a href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a><a href="#inicio">Volver arriba ↑</a></div>
+        <div className="links"><strong>Florian Machaca Chacceri</strong><a href={LINKEDIN_URL}>LinkedIn ↗</a><a href={GITHUB_URL}>GitHub ↗</a><a href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a><a href="#inicio">Subir ↑</a></div>
       </div></footer>
+      <dialog aria-label="Vista ampliada del proyecto"><div><p></p><button type="button" aria-label="Cerrar imagen">Cerrar ×</button></div><img alt=""/></dialog>
     </div>
   )
 }
