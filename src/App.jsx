@@ -15,7 +15,54 @@ const CERAMICAS_REPO_URL =
 const LINKEDIN_URL =
   "https://www.linkedin.com/in/florian-machaca-chacceri-4460b6388/";
 
-const EMAIL = "florianmachaca@unsch.edu.pe";
+const EMAIL = "florianmachaca17@gmail.com";
+
+const projects = [
+  {
+    name: "EXPREssANDINO", area: "TRANSPORTE Y LOGÍSTICA",
+    summary: "Plataforma para buscar viajes, elegir asientos y rastrear encomiendas. Separa los accesos de pasajeros, empresas y administradores.",
+    stack: ["Java 21", "Spring Boot", "React", "PostgreSQL"],
+    more: "¿Qué se probó en la nube?",
+    detail: "La demo académica usó Cloudflare Workers, Render y Neon. Se comprobó que dos pasajeros no pudieran reservar el mismo asiento y que los datos se conservaran tras reiniciar el servidor."
+  },
+  {
+    name: "HTDO", area: "MENSAJERÍA EN TIEMPO REAL",
+    summary: "Chats privados y grupales con una biblioteca para recuperar archivos, notas y mensajes guardados. Los espacios permiten organizar el contenido por tema.",
+    stack: ["React", "TypeScript", "NestJS", "Socket.IO", "SQL Server"],
+    more: "Cómo se gestionan los permisos",
+    detail: "El servidor vuelve a comprobar los permisos al abrir archivos y referencias guardadas. Las pruebas locales incluyeron chats, archivos privados y estados temporales."
+  },
+  {
+    name: "FUTGO", area: "DEPORTE EN HUAMANGA",
+    summary: "Aplicación web para comparar canchas de grass sintético en Ayacucho, filtrar opciones y guardar favoritas. Incluye vistas para jugadores y propietarios.",
+    stack: ["React", "Spring Boot", "PostgreSQL", "Flyway"],
+    more: "Reservas y pruebas en seis tamaños de pantalla",
+    detail: "Las fichas de canchas reales son informativas. Para ensayar reservas y pagos se usaron canchas ficticias. La versión web aprobó 31 pruebas con Maven y 78 con Playwright."
+  },
+  {
+    name: "GUSSA System", area: "GESTIÓN COMERCIAL",
+    summary: "Sistema para una heladería artesanal. En este proyecto de equipo participé en la interfaz y la lógica de ventas, productos, inventario y reportes.",
+    stack: ["React", "Python", "FastAPI", "SQL Server"],
+    more: "Del catálogo al punto de venta",
+    detail: "Los clientes pueden explorar el catálogo y preparar un pedido. El personal gestiona compras, pedidos y ventas desde el panel administrativo.",
+    repo: GUSSA_REPO_URL, image: "/projects/gussa-dashboard.png"
+  },
+  {
+    name: "Cerámicas Wari API", area: "API REST",
+    summary: "Diez módulos para gestionar la producción y venta de cerámica artesanal, desde las materias primas y los proveedores hasta los pedidos y pagos.",
+    stack: ["Java 21", "Spring Boot", "JPA", "SQL Server"],
+    more: "Validaciones y errores HTTP",
+    detail: "La capa de servicios comprueba las relaciones entre registros. La API centraliza las excepciones y devuelve errores HTTP cuando una operación entra en conflicto con datos existentes.",
+    repo: CERAMICAS_REPO_URL
+  },
+  {
+    name: "HRSTYLE", area: "COMERCIO ELECTRÓNICO",
+    summary: "Tienda de moda urbana con catálogo, combinaciones de prendas en Outfit Studio, carrito y gestión de pedidos. El proceso de compra simula el pago.",
+    stack: ["React", "TypeScript", "Express", "SQL Server"],
+    more: "Acceso de clientes y administradores",
+    detail: "El panel permite gestionar inventario, promociones y pedidos. La API verifica los permisos de cada rol. La validación local incluyó pruebas unitarias, de integración y de extremo a extremo."
+  }
+];
 
 function App() {
   return (
@@ -59,8 +106,8 @@ function App() {
           </h1>
 
           <p className="hero-description">
-            Desarrollo soluciones web y software enfocadas en resolver
-            problemas reales de manera funcional, clara y eficiente.
+            Estudio Ingeniería de Sistemas en la UNSCH y busco prácticas en desarrollo web.
+            Trabajo con Java, Spring Boot y React para crear aplicaciones de reservas, ventas y mensajería.
           </p>
 
           <div className="hero-buttons">
@@ -101,8 +148,8 @@ function App() {
           </div>
 
           <div className="hero-info">
-            <span>📍 Ayacucho, Perú</span>
-            <span>💻 Desarrollo Web & Software</span>
+            <span>Ayacucho, Perú</span>
+            <span>Desarrollo Web & Software</span>
           </div>
         </div>
 
@@ -111,7 +158,7 @@ function App() {
         <div className="hero-card">
           <div className="card-top">
             <span className="status"></span>
-            Disponible para oportunidades
+            Disponible para prácticas preprofesionales
           </div>
 
           <div className="code-window">
@@ -126,8 +173,8 @@ function App() {
             </div>
 
             <div className="code-line indent">
-              <span className="green">role:</span>{" "}
-              <span className="orange">"Junior Developer"</span>,
+              <span className="green">perfil:</span>{" "}
+              <span className="orange">"Estudiante"</span>,
             </div>
 
             <div className="code-line indent">
@@ -164,34 +211,27 @@ function App() {
         </div>
       </main>
 
-      {/* =========================
-          MI ENFOQUE
-      ========================= */}
-
-      <section className="intro-section">
-        <div>
-          <span className="section-label">
-            MI ENFOQUE
-          </span>
-
-          <h2>
-            Aprender. Construir.
-            <br />
-            <span>Mejorar.</span>
-          </h2>
+      <section id="proyectos" className="projects-section">
+        <div className="projects-header"><h2>Proyectos <span>seleccionados</span></h2></div>
+        <div className="projects-grid">
+          {projects.map(project => (
+            <article className="project-card" key={project.name}>
+              <div className="project-content">
+                <span className="project-type">{project.area}</span>
+                <h3>{project.name}</h3>
+                <p>{project.summary}</p>
+                <div className="project-tech">{project.stack.map(tool => <span key={tool}>{tool}</span>)}</div>
+                <details>
+                  <summary>{project.more}</summary>
+                  <p>{project.detail}</p>
+                </details>
+                {project.repo && <a className="project-link" href={project.repo} target="_blank" rel="noopener noreferrer">Ver código en GitHub ↗</a>}
+                {project.image && <a className="project-link" href={project.image} target="_blank" rel="noopener noreferrer">Ver captura ↗</a>}
+              </div>
+            </article>
+          ))}
         </div>
-
-        <p>
-          Actualmente estoy fortaleciendo mis conocimientos en desarrollo
-          de software y creando proyectos que me permitan convertir la
-          teoría universitaria en soluciones reales.
-        </p>
       </section>
-
-      {/* =========================
-          SOBRE MÍ
-      ========================= */}
-
       <section
         id="sobre-mi"
         className="about-section"
@@ -201,452 +241,25 @@ function App() {
             SOBRE MÍ
           </span>
 
-          <h2>
-            Construyendo experiencia
-            <br />
-            <span>con proyectos reales.</span>
-          </h2>
+          <h2>De la atención al cliente <span>al desarrollo web</span></h2>
         </div>
-
-        <div className="about-grid">
-          <div className="about-text">
-            <p>
-              Soy estudiante de Ingeniería de Sistemas enfocado en
-              desarrollo de software y creación de soluciones web
-              funcionales.
-            </p>
-
-            <p>
-              Me interesa convertir problemas reales en sistemas claros,
-              eficientes y fáciles de utilizar, aplicando buenas prácticas
-              de programación y aprendiendo constantemente nuevas
-              tecnologías.
-            </p>
-
-            <p>
-              Actualmente estoy fortaleciendo mis conocimientos en
-              desarrollo backend, frontend y bases de datos, mientras
-              construyo proyectos que me permitan crecer profesionalmente
-              como desarrollador.
-            </p>
-          </div>
-
-          <div className="about-cards">
-            <div className="about-card">
-              <span className="about-number">01</span>
-
-              <h3>Desarrollo Web</h3>
-
-              <p>
-                Creación de interfaces modernas, funcionales y adaptables
-                utilizando tecnologías web actuales.
-              </p>
-            </div>
-
-            <div className="about-card">
-              <span className="about-number">02</span>
-
-              <h3>Backend</h3>
-
-              <p>
-                Desarrollo de lógica de negocio, APIs y conexión con bases
-                de datos para aplicaciones reales.
-              </p>
-            </div>
-
-            <div className="about-card">
-              <span className="about-number">03</span>
-
-              <h3>Bases de Datos</h3>
-
-              <p>
-                Diseño y manejo de bases de datos relacionales para
-                almacenar y gestionar información de forma estructurada.
-              </p>
-            </div>
-
-            <div className="about-card">
-              <span className="about-number">04</span>
-
-              <h3>Aprendizaje Continuo</h3>
-
-              <p>
-                En constante mejora de mis conocimientos en Java, React,
-                Python y arquitectura de software.
-              </p>
-            </div>
-          </div>
+        <div className="about-text">
+          <p>Estudio en la Universidad Nacional de San Cristóbal de Huamanga, en Ayacucho.
+          Entre 2023 y 2025 vendí productos de telefonía de Claro y Bitel. Aprendí a escuchar
+          lo que necesitaba cada cliente y explicar las opciones con palabras sencillas.</p>
+          <p>En mis proyectos me interesa cómo responde una aplicación ante situaciones concretas,
+          como dos pasajeros que intentan reservar el mismo asiento o un jugador que necesita cambiar de horario.</p>
         </div>
       </section>
-
-      {/* =========================
-          HABILIDADES
-      ========================= */}
-
-      <section
-        id="habilidades"
-        className="skills-section"
-      >
-        <div className="skills-header">
-          <span className="section-label">
-            HABILIDADES
-          </span>
-
-          <h2>
-            Tecnologías con las que
-            <br />
-            <span>construyo soluciones.</span>
-          </h2>
-        </div>
-
+      <section id="habilidades" className="skills-section">
+        <div className="skills-header"><h2>Habilidades <span>técnicas</span></h2></div>
         <div className="skills-grid">
-          <div className="skill-card">
-            <span className="skill-category">
-              BACKEND
-            </span>
-
-            <h3>Java</h3>
-
-            <p>
-              Programación orientada a objetos, lógica de negocio
-              y construcción de aplicaciones.
-            </p>
-          </div>
-
-          <div className="skill-card">
-            <span className="skill-category">
-              FRONTEND
-            </span>
-
-            <h3>React</h3>
-
-            <p>
-              Creación de interfaces modernas, componentes reutilizables
-              y aplicaciones web dinámicas.
-            </p>
-          </div>
-
-          <div className="skill-card">
-            <span className="skill-category">
-              PROGRAMACIÓN
-            </span>
-
-            <h3>Python</h3>
-
-            <p>
-              Desarrollo de lógica, automatización y construcción
-              de servicios y aplicaciones.
-            </p>
-          </div>
-
-          <div className="skill-card">
-            <span className="skill-category">
-              BASE DE DATOS
-            </span>
-
-            <h3>SQL Server</h3>
-
-            <p>
-              Diseño de bases de datos relacionales, consultas SQL
-              y gestión estructurada de información.
-            </p>
-          </div>
-
-          <div className="skill-card">
-            <span className="skill-category">
-              WEB
-            </span>
-
-            <h3>HTML & CSS</h3>
-
-            <p>
-              Desarrollo de interfaces responsivas y estructuras web
-              adaptables a distintos dispositivos.
-            </p>
-          </div>
-
-          <div className="skill-card">
-            <span className="skill-category">
-              HERRAMIENTAS
-            </span>
-
-            <h3>Git & GitHub</h3>
-
-            <p>
-              Control de versiones, publicación de proyectos
-              y organización del código fuente.
-            </p>
-          </div>
-
-          <div className="skill-card">
-            <span className="skill-category">
-              BACKEND
-            </span>
-
-            <h3>APIs REST</h3>
-
-            <p>
-              Construcción y consumo de servicios para comunicar
-              frontend, backend y bases de datos.
-            </p>
-          </div>
-
-          <div className="skill-card">
-            <span className="skill-category">
-              DISEÑO
-            </span>
-
-            <h3>Arquitectura de Software</h3>
-
-            <p>
-              Conocimientos en MVC, casos de uso, análisis de sistemas
-              y organización de aplicaciones.
-            </p>
-          </div>
+          <div className="skill-card"><h3>Backend</h3><p>Java, Spring Boot, Python, FastAPI, NestJS, Express y APIs REST.</p></div>
+          <div className="skill-card"><h3>Frontend</h3><p>React, TypeScript, JavaScript, HTML, CSS y Vite.</p></div>
+          <div className="skill-card"><h3>Datos</h3><p>PostgreSQL, SQL Server, MySQL, JPA y migraciones con Flyway.</p></div>
+          <div className="skill-card"><h3>Pruebas y herramientas</h3><p>Playwright, Git, GitHub, Docker y Spec Kit.</p></div>
         </div>
       </section>
-
-      {/* =========================
-          PROYECTOS
-      ========================= */}
-
-      <section
-        id="proyectos"
-        className="projects-section"
-      >
-        <div className="projects-header">
-          <span className="section-label">
-            PROYECTOS
-          </span>
-
-          <h2>
-            Proyectos donde convierto
-            <br />
-            <span>ideas en soluciones.</span>
-          </h2>
-
-          <p>
-            Proyectos donde aplico desarrollo frontend, backend,
-            bases de datos y principios de ingeniería de software.
-          </p>
-        </div>
-
-        <div className="projects-grid">
-
-          {/* =========================
-              GUSSA
-          ========================= */}
-
-          <article className="project-card featured-project">
-            <div className="project-number">
-              01
-            </div>
-
-            <div className="project-content">
-              <span className="project-type">
-                FULL STACK · SISTEMA WEB
-              </span>
-
-              <h3>
-                GUSSA System
-              </h3>
-
-              <p>
-                Sistema web desarrollado para digitalizar y centralizar
-                la gestión de una heladería artesanal, permitiendo
-                administrar productos, inventario, compras, pedidos,
-                ventas, promociones y reportes desde una sola plataforma.
-              </p>
-
-              <div className="project-highlights">
-                <div>
-                  <strong>Gestión</strong>
-                  <span>Ventas e inventario</span>
-                </div>
-
-                <div>
-                  <strong>Pedidos</strong>
-                  <span>Registro y seguimiento</span>
-                </div>
-
-                <div>
-                  <strong>Reportes</strong>
-                  <span>Control del negocio</span>
-                </div>
-              </div>
-
-              <div className="project-tech">
-                <span>React</span>
-                <span>Vite</span>
-                <span>FastAPI</span>
-                <span>Python</span>
-                <span>SQL Server</span>
-                <span>REST API</span>
-              </div>
-
-              <div className="project-links">
-                <a
-                  href="/projects/gussa-dashboard.png"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  Ver proyecto →
-                </a>
-
-                <a
-                  href={GUSSA_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link secondary-link"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-
-            <div className="project-image-container">
-              <div className="project-browser">
-                <div className="project-browser-top">
-                  <div className="browser-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-
-                  <div className="browser-address">
-                    gussa-system / dashboard
-                  </div>
-                </div>
-
-                <div className="project-image">
-                  <img
-                    src="/projects/gussa-dashboard.png"
-                    alt="Sistema web GUSSA Helados Artesanales"
-                  />
-                </div>
-              </div>
-
-              <div className="project-image-label">
-                <span className="status"></span>
-                Sistema Web GUSSA
-              </div>
-            </div>
-          </article>
-
-          {/* =========================
-              CERÁMICAS WARI API
-          ========================= */}
-
-          <article className="project-card">
-            <div className="project-number">
-              02
-            </div>
-
-            <div className="project-content">
-              <span className="project-type">
-                BACKEND · API REST
-              </span>
-
-              <h3>
-                Cerámicas Wari API
-              </h3>
-
-              <p>
-                API REST desarrollada para gestionar productos, clientes,
-                pedidos, producción, proveedores, materias primas, pagos
-                y exportaciones de un negocio de cerámica artesanal.
-              </p>
-
-              <div className="project-highlights">
-                <div>
-                  <strong>CRUD</strong>
-                  <span>10 módulos de gestión</span>
-                </div>
-
-                <div>
-                  <strong>API REST</strong>
-                  <span>Validaciones y errores HTTP</span>
-                </div>
-
-                <div>
-                  <strong>Swagger</strong>
-                  <span>Documentación interactiva</span>
-                </div>
-              </div>
-
-              <div className="project-tech">
-                <span>Java 21</span>
-                <span>Spring Boot</span>
-                <span>Spring Data JPA</span>
-                <span>SQL Server</span>
-                <span>Swagger</span>
-                <span>JUnit</span>
-              </div>
-
-              <div className="project-links">
-                <a
-                  href={CERAMICAS_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  Ver código →
-                </a>
-              </div>
-            </div>
-          </article>
-
-          {/* =========================
-              PROYECTO 3
-          ========================= */}
-
-          <article className="project-card">
-            <div className="project-number">
-              03
-            </div>
-
-            <div className="project-content">
-              <span className="project-type">
-                JAVA · SOFTWARE
-              </span>
-
-              <h3>
-                Sistema de Gestión en Java
-              </h3>
-
-              <p>
-                Aplicación desarrollada aplicando programación orientada
-                a objetos, lógica de negocio, interfaces gráficas
-                y persistencia de información.
-              </p>
-
-              <div className="project-tech">
-                <span>Java</span>
-                <span>POO</span>
-                <span>SQL</span>
-                <span>Git</span>
-              </div>
-
-              <div className="project-links">
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  Ver código →
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* =========================
-          CONTACTO
-      ========================= */}
-
       <section
         id="contacto"
         className="contact-section"
@@ -657,9 +270,9 @@ function App() {
           </span>
 
           <h2>
-            ¿Tienes una oportunidad
+            ¿Buscas practicante
             <br />
-            <span>para trabajar juntos?</span>
+            <span>de desarrollo web?</span>
           </h2>
 
           <p>
@@ -673,7 +286,7 @@ function App() {
               href={`mailto:${EMAIL}`}
               className="primary-button contact-button"
             >
-              Enviarme un correo →
+              florianmachaca17@gmail.com
             </a>
 
             <a
