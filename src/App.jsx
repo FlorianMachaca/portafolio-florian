@@ -85,19 +85,25 @@ function App() {
         <section className="hero wrap">
           <div className="intro">
             <p className="status">Disponible para prácticas preprofesionales</p>
-            <h1>Florian<br/><em>Machaca</em></h1>
-            <h2>Desarrollo web y backend</h2>
-            <p className="bio">Estudio Ingeniería de Sistemas en la UNSCH, en Ayacucho. Desarrollo aplicaciones con Java, Spring Boot y React para gestionar reservas, ventas y comunicaciones.</p>
+            <h1>Florian<br/><em>Machaca.</em></h1>
+            <h2>Desarrollador web &amp; backend</h2>
+            <p className="bio">Estudiante de Ingeniería de Sistemas en la UNSCH. Desarrollo soluciones web, API REST y aplicaciones con bases de datos, desde la interfaz hasta la lógica de negocio.</p>
             <div className="actions"><a className="cta" href="#proyectos">Ver proyectos ↓</a><a className="cv" href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a></div>
           </div>
           <div className="stage" aria-label="Proyectos destacados">
             <div className="art">
-              <div className="window"><div className="bar"><i></i><i></i><i></i></div>
-                <div className="screen">{gallery.slice(0,4).map(p=><img key={p.slug} className="slide" src={p.src} alt={p.alt}/>)}</div>
+              <div className="floor" aria-hidden="true"></div>
+              <div className="rear" aria-hidden="true"><img src={gallery[1].src} alt=""/></div>
+              <div className="device">
+                <div className="window"><div className="bar"><i></i><i></i><i></i><span>Vista del proyecto</span></div>
+                  <div className="screen">{gallery.slice(0,4).map((p,i)=><img key={p.slug} className={i===0?"slide active":"slide"} src={p.src} alt={p.alt} aria-hidden={i!==0}/>)}</div>
+                </div>
+                <div className="device-base" aria-hidden="true"></div>
               </div>
+              <div className="glass-note"><span className="project-dot"></span><div><strong className="feature-name">EXPREssANDINO</strong><small className="feature-area">Transporte y logística</small></div></div>
             </div>
             <div className="controls">
-              <a className="current" aria-live="polite" href="#andino">EXPREssANDINO ↘</a>
+              <a className="current" aria-live="polite" href="#andino">Explorar proyecto ↗</a><span className="slide-count">01 / 04</span>
               <button type="button" aria-label="Proyecto anterior" data-move="-1">←</button>
               <button type="button" aria-label="Proyecto siguiente" data-move="1">→</button>
             </div>
@@ -122,7 +128,7 @@ function App() {
                   <button type="button" className="panel preview" aria-label={'Ampliar '+p.alt}>
                     <span className="shot"><img loading="lazy" src={p.src} alt={p.alt}/></span><span className="expand">↗</span>
                   </button>}
-                <div className="legend">{p.label}</div>
+                <div className="legend">{p.area} <span>· {p.label}</span></div>
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>
                 <ul>{p.stack.map(t=><li key={t}>{t}</li>)}</ul>
@@ -141,10 +147,22 @@ function App() {
         </section>
       </main>
       <footer id="contacto"><div className="wrap">
-        <h2>Contacto <em>profesional</em></h2>
-        <p>Busco prácticas en desarrollo web o backend.</p>
-        <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL} ↗</a>
-        <div className="links"><strong>Florian Machaca Chacceri</strong><a href={LINKEDIN_URL}>LinkedIn ↗</a><a href={GITHUB_URL}>GitHub ↗</a><a href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a><a href="#inicio">Subir ↑</a></div>
+        <div className="contact-grid">
+          <div className="contact-intro">
+            <p className="status">Ayacucho, Perú · Disponibilidad para prácticas</p>
+            <h2>Construyamos<br/><em>algo juntos.</em></h2>
+            <p>Me interesa aportar a equipos de desarrollo web y backend, aprender de profesionales y participar en proyectos con impacto real.</p>
+            <a className="contact-cta" href={`mailto:${EMAIL}`}>Enviarme un correo <span>↗</span></a>
+          </div>
+          <div className="contact-card">
+            <div className="contact-top"><div className="contact-monogram">FM<span>.</span></div><div><h3>Florian Machaca Chacceri</h3><p>Ingeniería de Sistemas · UNSCH</p></div></div>
+            <a className="contact-link email-link" href={`mailto:${EMAIL}`}><div><small>Correo electrónico</small><strong>{EMAIL}</strong></div><span>↗</span></a>
+            <a className="contact-link" href={LINKEDIN_URL}><div><small>Perfil profesional</small><strong>LinkedIn</strong></div><span>↗</span></a>
+            <a className="contact-link" href={GITHUB_URL}><div><small>Repositorios</small><strong>GitHub</strong></div><span>↗</span></a>
+            <a className="contact-link" href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer"><div><small>Currículum en PDF</small><strong>Ver CV</strong></div><span>↗</span></a>
+          </div>
+        </div>
+        <div className="links"><strong>Florian Machaca Chacceri</strong><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#inicio">Volver al inicio ↑</a></div>
       </div></footer>
       <dialog aria-label="Vista ampliada del proyecto"><div><p></p><button type="button" aria-label="Cerrar imagen">Cerrar ×</button></div><img alt=""/></dialog>
     </div>
