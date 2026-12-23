@@ -78,44 +78,47 @@ function App() {
     <div id="inicio">
       <div className="cover">
         <header className="wrap">
-          <a className="logo" href="#inicio" aria-label="Florian Machaca, inicio">FM<span>.</span></a>
-          <nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href={GITHUB_URL}>GitHub ↗</a></nav>
-          <a className="contact" href="#contacto">Contacto ↗</a>
+          <a className="logo" href="#inicio" aria-label="Florian Machaca, inicio"><span>&lt;</span> FM <span>/&gt;</span></a>
+          <nav aria-label="Principal"><a href="#inicio">Inicio</a><a href="#habilidades">Habilidades</a><a href="#proyectos">Proyectos</a></nav>
+          <div className="header-actions"><a className="social" href={LINKEDIN_URL} aria-label="Perfil de LinkedIn">in</a><a className="social" href={GITHUB_URL} aria-label="Perfil de GitHub">GH</a><a className="contact" href="#contacto">Contacto</a></div>
         </header>
         <section className="hero wrap">
           <div className="intro">
             <p className="status">Disponible para prácticas preprofesionales</p>
-            <h1>Florian<br/><em>Machaca.</em></h1>
+            <h1>Hola, soy<br/><em>Florian Machaca.</em></h1>
             <h2>Desarrollador web &amp; backend</h2>
-            <p className="bio">Estudiante de Ingeniería de Sistemas en la UNSCH. Desarrollo soluciones web, API REST y aplicaciones con bases de datos, desde la interfaz hasta la lógica de negocio.</p>
-            <div className="actions"><a className="cta" href="#proyectos">Ver proyectos ↓</a><a className="cv" href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a></div>
+            <p className="bio">Estudiante de Ingeniería de Sistemas en la Universidad Nacional de San Cristóbal de Huamanga. Desarrollo aplicaciones web, API REST y soluciones con bases de datos. Me apasiona resolver problemas, construir sistemas funcionales y seguir aprendiendo nuevas tecnologías.</p>
+            <div className="actions"><a className="cta" href="#proyectos">Explorar proyectos <span>↗</span></a><a className="cv" href="/cv/Florian-Machaca-CV.pdf" target="_blank" rel="noopener noreferrer">Ver mi CV</a></div>
+            <div className="hero-location">Ayacucho, Perú <span>·</span> Ingeniería de Sistemas</div>
           </div>
-          <div className="stage" aria-label="Proyectos destacados">
-            <div className="art">
-              <div className="floor" aria-hidden="true"></div>
-              <div className="rear" aria-hidden="true"><img src={gallery[1].src} alt=""/></div>
-              <div className="device">
-                <div className="window"><div className="bar"><i></i><i></i><i></i><span>Vista del proyecto</span></div>
-                  <div className="screen">{gallery.slice(0,4).map((p,i)=><img key={p.slug} className={i===0?"slide active":"slide"} src={p.src} alt={p.alt} aria-hidden={i!==0}/>)}</div>
-                </div>
-                <div className="device-base" aria-hidden="true"></div>
-              </div>
-              <div className="glass-note"><span className="project-dot"></span><div><strong className="feature-name">EXPREssANDINO</strong><small className="feature-area">Transporte y logística</small></div></div>
-            </div>
-            <div className="controls">
-              <a className="current" aria-live="polite" href="#andino">Explorar proyecto ↗</a><span className="slide-count">01 / 04</span>
-              <button type="button" aria-label="Proyecto anterior" data-move="-1">←</button>
-              <button type="button" aria-label="Proyecto siguiente" data-move="1">→</button>
-            </div>
+          <div className="hero-scene" aria-hidden="true">
+            <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
+            <div className="scene-glow"></div>
+            <img className="hero-illustration" src="/hero-tech.webp" alt=""/>
+            <div className="float-chip chip-one"><b>Java</b><span>Backend</span></div>
+            <div className="float-chip chip-two"><b>React</b><span>Frontend</span></div>
+            <div className="float-chip chip-three"><b>SQL</b><span>Datos</span></div>
           </div>
         </section>
       </div>
       <main>
+        <section className="skills wrap" id="habilidades">
+          <div className="skill-panel">
+            <div className="section-heading"><h2>Habilidades <em>técnicas</em></h2><p>Tecnologías que utilizo para construir y validar aplicaciones de principio a fin.</p></div>
+            <div className="skill-grid">
+              <article className="skill"><span className="skill-symbol">{"{ }"}</span><h3>Backend</h3><p>Java · Spring Boot · Python · FastAPI · NestJS · Express · Socket.IO</p></article>
+              <article className="skill"><span className="skill-symbol">&lt;/&gt;</span><h3>Frontend</h3><p>React · TypeScript · JavaScript · HTML · CSS · Vite</p></article>
+              <article className="skill"><span className="skill-symbol">DB</span><h3>Bases de datos</h3><p>PostgreSQL · SQL Server · MySQL · JPA · Flyway</p></article>
+              <article className="skill"><span className="skill-symbol">Git</span><h3>Herramientas</h3><p>Git · GitHub · Docker · Playwright · Spec Kit</p></article>
+            </div>
+          </div>
+        </section>
         <section className="wrap projects" id="proyectos">
-          <div className="heading"><h2>Proyectos <em>seleccionados</em></h2><a href={GITHUB_URL}>Ver GitHub ↗</a></div>
+          <div className="section-heading"><h2>Proyectos <em>destacados</em></h2><p>Una selección de sistemas que he desarrollado y probado durante mi formación.</p></div>
+          <div className="filter-bar" role="group" aria-label="Filtrar proyectos"><button className="filter active" type="button" data-filter="all" aria-pressed="true">Todos</button><button className="filter" type="button" data-filter="web" aria-pressed="false">Aplicaciones web</button><button className="filter" type="button" data-filter="api" aria-pressed="false">API REST</button></div>
           <div className="gallery">
             {gallery.map(p=>(
-              <article id={p.slug} key={p.slug}>
+              <article className="project-card" id={p.slug} key={p.slug} data-category={p.slug==="wari"?"api":"web"}>
                 {p.slug==='wari' ?
                   <a className="panel api" href={CERAMICAS_REPO_URL+'/blob/main/src/main/java/com/florian/ceramicaswari/controller/ProductoController.java'}>
                     <div><strong>ProductoController.java ↗</strong>
@@ -128,31 +131,24 @@ function App() {
                   <button type="button" className="panel preview" aria-label={'Ampliar '+p.alt}>
                     <span className="shot"><img loading="lazy" src={p.src} alt={p.alt}/></span><span className="expand">↗</span>
                   </button>}
-                <div className="legend">{p.area} <span>· {p.label}</span></div>
+                <div className="project-info"><div className="legend">{p.area}</div>
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>
                 <ul>{p.stack.map(t=><li key={t}>{t}</li>)}</ul>
                 <details><summary>{p.more}</summary><p>{p.detail}</p></details>
-                {p.repo && <a className="source" href={p.repo}>Ver código en GitHub ↗</a>}
+                {p.repo && <a className="source" href={p.repo}>Ver código en GitHub ↗</a>}<p className="evidence-label">{p.label}</p></div>
               </article>
             ))}
           </div>
-        </section>
-        <section className="skills" id="habilidades">
-          <div className="wrap split"><h2>Habilidades<br/><em>técnicas</em></h2>
-          <dl><dt>Backend</dt><dd>Java, Spring Boot, Python, FastAPI, NestJS, Express y Socket.IO</dd>
-          <dt>Frontend</dt><dd>React, TypeScript, JavaScript, HTML, CSS y Vite</dd>
-          <dt>Datos</dt><dd>PostgreSQL, SQL Server, MySQL, JPA y Flyway</dd>
-          <dt>Herramientas</dt><dd>Git, GitHub, Docker, Playwright y Spec Kit</dd></dl></div>
         </section>
       </main>
       <footer id="contacto"><div className="wrap">
         <div className="contact-grid">
           <div className="contact-intro">
-            <p className="status">Ayacucho, Perú · Disponibilidad para prácticas</p>
-            <h2>Construyamos<br/><em>algo juntos.</em></h2>
-            <p>Me interesa aportar a equipos de desarrollo web y backend, aprender de profesionales y participar en proyectos con impacto real.</p>
-            <a className="contact-cta" href={`mailto:${EMAIL}`}>Enviarme un correo <span>↗</span></a>
+            <p className="status">Abierto a oportunidades profesionales</p>
+            <h2>Conectemos.</h2>
+            <p>Busco prácticas en desarrollo de software, web y backend. Si tienes una oportunidad o un proyecto, me encantará conversar contigo.</p>
+            <a className="contact-cta" href={`mailto:${EMAIL}`}>Escríbeme por correo <span>↗</span></a>
           </div>
           <div className="contact-card">
             <div className="contact-top"><div className="contact-monogram">FM<span>.</span></div><div><h3>Florian Machaca Chacceri</h3><p>Ingeniería de Sistemas · UNSCH</p></div></div>
